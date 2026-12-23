@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Ceren, verzeih mir</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: #fff;
+      color: #292929;
+      font-family: Georgia, "Times New Roman", serif;
+      overflow: hidden;
+    }
+    .screen {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+    }
+    #questionScreen { position: relative; }
+    .question-card { width: min(100%, 560px); }
+    h1 {
+      font-size: clamp(2.2rem, 7vw, 4.1rem);
+      line-height: 1.12;
+      font-weight: 500;
+      margin: 0 0 18px;
+      letter-spacing: -.035em;
+    }
+    .intro {
+      color: #777;
+      font-family: Arial, sans-serif;
+      font-size: clamp(1rem, 2.8vw, 1.15rem);
+      line-height: 1.7;
+      margin: 0 auto 34px;
+      max-width: 420px;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      min-height: 54px;
+    }
+    button {
+      font: 600 1rem Arial, sans-serif;
+      border-radius: 999px;
+      padding: 14px 31px;
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    #yesButton {
+      border: 1px solid #292929;
+      background: #292929;
+      color: white;
+      box-shadow: 0 5px 16px #00000014;
+    }
+    #yesButton:hover { background: #444; transform: translateY(-2px); }
+    #noButton {
+      position: fixed;
+      z-index: 5;
+      border: 1px solid #dedede;
+      color: #555;
+      background: #fff;
+      box-shadow: 0 4px 14px #0000000c;
+      white-space: nowrap;
+    }
+    .hint {
+      margin-top: 25px;
+      font: 12px Arial, sans-serif;
+      color: #aaa;
+    }
+    #thankYouScreen {
+      display: none;
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+    }
+    .thank-you-content { position: relative; z-index: 2; max-width: 600px; }
+    .thank-you-content h1 { font-size: clamp(2.5rem, 8vw, 4.8rem); }
+    .thank-you-content p {
+      font: 16px/1.8 Arial, sans-serif;
+      color: #777;
+      margin: 18px auto 0;
+      max-width: 440px;
+    }
+    .flower {
+      position: absolute;
+      width: clamp(75px, 16vw, 145px);
+      height: auto;
+      animation: sway 4s ease-in-out infinite;
+      transform-origin: 50% 90%;
+    }
+    .flower:nth-of-type(2n) { animation-delay: -1.5s; }
+    .flower.f1 { left: 7%; top: 12%; transform: rotate(-15deg); }
+    .flower.f2 { right: 8%; top: 13%; transform: rotate(14deg); }
+    .flower.f3 { left: 13%; bottom: 8%; transform: rotate(12deg); }
+    .flower.f4 { right: 12%; bottom: 7%; transform: rotate(-12deg); }
+    .flower.f5 { left: 46%; top: 4%; width: 70px; opacity: .8; }
+    .flower.f6 { right: 43%; bottom: 3%; width: 82px; opacity: .8; }
+    @keyframes sway {
+      0%, 100% { rotate: -4deg; }
+      50% { rotate: 5deg; }
+    }
+    .heart { color: #d98b91; font-size: 1.5rem; margin-top: 24px; }
+    @media (max-width: 520px) {
+      .screen { padding: 22px; }
+      .flower.f1 { left: -3%; top: 8%; }
+      .flower.f2 { right: -3%; top: 9%; }
+      .flower.f3 { left: -2%; bottom: 5%; }
+      .flower.f4 { right: -2%; bottom: 5%; }
+      .flower.f5 { top: 2%; }
+      .flower.f6 { bottom: 1%; }
+      .intro { margin-bottom: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="screen" id="questionScreen" aria-labelledby="question">
+      <div class="question-card">
+        <h1 id="question">Ceren, verzeihst du mir?</h1>
+        <p class="intro">Es tut mir leid. Du bedeutest mir viel und ich hoffe, dass wir wieder gut miteinander sein können.</p>
+        <div class="actions">
+          <button id="yesButton" type="button">Ja</button>
+        </div>
+        <p class="hint">Eine kleine Frage, die mir viel bedeutet.</p>
+      </div>
+      <button id="noButton" type="button" aria-label="Nein">Nein</button>
+    </section>
+
+    <section class="screen" id="thankYouScreen" aria-labelledby="thanksTitle">
+      <svg class="flower f1" viewBox="0 0 120 160" aria-hidden="true"><g fill="#fff" stroke="#e8e2d5" stroke-width="1.5"><ellipse cx="60" cy="27" rx="10" ry="25"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(45 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(90 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(135 60 52)"/></g><circle cx="60" cy="52" r="11" fill="#f5d66e"/><path d="M60 64 Q55 105 63 155" fill="none" stroke="#6f9c68" stroke-width="4"/><path d="M60 111 Q30 88 25 110 Q40 126 60 115" fill="#8dbb83"/><path d="M61 132 Q86 108 94 126 Q82 143 61 136" fill="#8dbb83"/></svg>
+      <svg class="flower f2" viewBox="0 0 120 160" aria-hidden="true"><g fill="#fff" stroke="#e8e2d5" stroke-width="1.5"><ellipse cx="60" cy="27" rx="10" ry="25"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(45 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(90 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(135 60 52)"/></g><circle cx="60" cy="52" r="11" fill="#f5d66e"/><path d="M60 64 Q55 105 63 155" fill="none" stroke="#6f9c68" stroke-width="4"/><path d="M60 111 Q30 88 25 110 Q40 126 60 115" fill="#8dbb83"/><path d="M61 132 Q86 108 94 126 Q82 143 61 136" fill="#8dbb83"/></svg>
+      <svg class="flower f3" viewBox="0 0 120 160" aria-hidden="true"><g fill="#fff" stroke="#e8e2d5" stroke-width="1.5"><ellipse cx="60" cy="27" rx="10" ry="25"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(45 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(90 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(135 60 52)"/></g><circle cx="60" cy="52" r="11" fill="#f5d66e"/><path d="M60 64 Q55 105 63 155" fill="none" stroke="#6f9c68" stroke-width="4"/><path d="M60 111 Q30 88 25 110 Q40 126 60 115" fill="#8dbb83"/><path d="M61 132 Q86 108 94 126 Q82 143 61 136" fill="#8dbb83"/></svg>
+      <svg class="flower f4" viewBox="0 0 120 160" aria-hidden="true"><g fill="#fff" stroke="#e8e2d5" stroke-width="1.5"><ellipse cx="60" cy="27" rx="10" ry="25"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(45 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(90 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(135 60 52)"/></g><circle cx="60" cy="52" r="11" fill="#f5d66e"/><path d="M60 64 Q55 105 63 155" fill="none" stroke="#6f9c68" stroke-width="4"/><path d="M60 111 Q30 88 25 110 Q40 126 60 115" fill="#8dbb83"/><path d="M61 132 Q86 108 94 126 Q82 143 61 136" fill="#8dbb83"/></svg>
+      <svg class="flower f5" viewBox="0 0 120 160" aria-hidden="true"><g fill="#fff" stroke="#e8e2d5" stroke-width="1.5"><ellipse cx="60" cy="27" rx="10" ry="25"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(45 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(90 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(135 60 52)"/></g><circle cx="60" cy="52" r="11" fill="#f5d66e"/><path d="M60 64 Q55 105 63 155" fill="none" stroke="#6f9c68" stroke-width="4"/></svg>
+      <svg class="flower f6" viewBox="0 0 120 160" aria-hidden="true"><g fill="#fff" stroke="#e8e2d5" stroke-width="1.5"><ellipse cx="60" cy="27" rx="10" ry="25"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(45 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(90 60 52)"/><ellipse cx="60" cy="27" rx="10" ry="25" transform="rotate(135 60 52)"/></g><circle cx="60" cy="52" r="11" fill="#f5d66e"/><path d="M60 64 Q55 105 63 155" fill="none" stroke="#6f9c68" stroke-width="4"/></svg>
+      <div class="thank-you-content">
+        <h1 id="thanksTitle">Danke, dass du mir verzeihst.</h1>
+        <p>Das bedeutet mir wirklich viel, Ceren. Ich werde mir Mühe geben, es besser zu machen.</p>
+        <div class="heart" aria-hidden="true">♥</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const noButton = document.getElementById("noButton");
+    const yesButton = document.getElementById("yesButton");
+    const questionScreen = document.getElementById("questionScreen");
+    const thankYouScreen = document.getElementById("thankYouScreen");
+
+    function moveNoButton() {
+      const padding = 16;
+      const buttonWidth = noButton.offsetWidth;
+      const buttonHeight = noButton.offsetHeight;
+      const maxX = Math.max(padding, window.innerWidth - buttonWidth - padding);
+      const maxY = Math.max(padding, window.innerHeight - buttonHeight - padding);
+      let x = padding + Math.random() * (maxX - padding);
+      let y = padding + Math.random() * (maxY - padding);
+
+      // Keep the button away from the center, where the main question and "Ja" sit.
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      for (let i = 0; i < 12; i++) {
+        const candidateX = padding + Math.random() * (maxX - padding);
+        const candidateY = padding + Math.random() * (maxY - padding);
+        if (Math.hypot(candidateX + buttonWidth / 2 - centerX, candidateY + buttonHeight / 2 - centerY) > 125) {
+          x = candidateX;
+          y = candidateY;
+          break;
+        }
+      }
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+    }
+
+    noButton.addEventListener("mouseenter", moveNoButton);
+    noButton.addEventListener("touchstart", (event) => {
+      event.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+    noButton.addEventListener("click", moveNoButton);
+    window.addEventListener("resize", moveNoButton);
+
+    yesButton.addEventListener("click", () => {
+      questionScreen.style.display = "none";
+      thankYouScreen.style.display = "flex";
+      document.title = "Danke, Ceren";
+    });
+
+    // Start the "Nein" button somewhere below the question, then let it escape.
+    requestAnimationFrame(() => {
+      const yesRect = yesButton.getBoundingClientRect();
+      noButton.style.left = Math.min(window.innerWidth - noButton.offsetWidth - 24, yesRect.right + 18) + "px";
+      noButton.style.top = yesRect.top + "px";
+    });
+  </script>
+</body>
+</html>
